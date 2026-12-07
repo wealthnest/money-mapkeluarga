@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#321078">
+  <title>MONEY MAP — Your Money, Your Direction!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Poppins:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--purple:#5830D8;--deep:#321078;--lime:#d3fa57;--orange:#ff8957;--yellow:#ffdb58;--ink:#24143e;--muted:#675e78;--line:#e8e1f0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#321078;background:linear-gradient(155deg,#321078 0%,#43209f 50%,#5830D8 100%);background-attachment:fixed;color:white;font-family:"DM Sans",sans-serif;min-height:100vh}
+    button,input,select{font-family:"DM Sans",sans-serif}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+    h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:"Poppins",sans-serif}svg{flex:none}
+    [hidden]{display:none!important}
+    .app{width:100%;max-width:430px;margin:auto;padding:0 16px max(34px,env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh}
+    main,.app,section,.edit-card,.panel{min-width:0}
+    body{overflow-x:hidden}
+    @media(max-width:370px){.app{padding-left:16px;padding-right:16px}}
+    @media(min-width:431px){.app{padding-left:16px;padding-right:16px}}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 3px 15px;gap:10px}
+    .brand{font-family:"Poppins",sans-serif;font-size:23px;font-weight:900;letter-spacing:-1.6px;white-space:nowrap}.brand span{color:var(--lime)}
+    .top-pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.23);border-radius:100px;padding:8px 12px;font-size:11px;font-weight:800;text-align:center}
+    .welcome{position:relative;padding:17px 3px 23px}.welcome:after{content:"✦";position:absolute;right:12px;top:4px;color:var(--yellow);font-size:44px;transform:rotate(-18deg)}
+    .eyebrow{display:inline-block;background:var(--lime);border-radius:100px;color:var(--deep);font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:7px 11px;margin-bottom:12px}
+    .welcome h1{font-size:clamp(30px,7.8vw,44px);line-height:1.1;letter-spacing:-.055em;margin-bottom:9px;max-width:88%}.welcome h1 span{color:var(--lime)}
+    .welcome-subheadline{font:700 17px/1.4 "Poppins",sans-serif;color:var(--lime);margin:0 0 10px;max-width:90%}
+    .lead{font-size:13px;line-height:1.6;color:#eee5ff;margin:0;max-width:470px}
+    .step-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 11px;font-weight:800;font-size:12px;color:#f3eaff}
+    .step-count{background:var(--lime);color:var(--deep);padding:8px 12px;border-radius:100px;white-space:nowrap}
+    .step-track{display:flex;gap:7px;margin:0 2px 16px}.step-track span{height:7px;flex:1;border-radius:100px;background:rgba(255,255,255,.25)}.step-track span.active{background:var(--lime)}
+    .step-heading{font-size:clamp(24px,6vw,32px);line-height:1.18;letter-spacing:-.045em;margin:0 2px 6px}.step-description{font-size:13px;line-height:1.55;color:#eee5ff;margin:0 2px 16px}
+    .edit-card,.panel{background:#fff;color:var(--ink);border-radius:27px;padding:21px;margin-bottom:11px;box-shadow:0 12px 0 rgba(27,4,75,.12)}
+    .edit-card h3,.panel h3{display:flex;align-items:center;gap:9px;font-size:17px;letter-spacing:-.035em;margin:0 0 17px}.edit-card h3 svg{width:19px;height:19px;color:var(--purple)}
+    #income{background:#D7FF65}#income .money-input{background:#f4ffdc;border-color:#a7d63f}#income .money-input:focus-within{border-color:#548b08}
+    #tracker{background:#FF986B}#tracker .money-input{background:#fff0e7;border-color:#ed7749}#tracker .money-input:focus-within{border-color:#a83d20}#tracker .inline-preview{border-color:rgba(70,25,12,.22)}
+    #saving,#savings-card{background:#FFE16A}#saving .money-input,#saving .select-input,#savings-card .money-input{background:#fff9da;border-color:#e5bc37}#saving .money-input:focus-within,#savings-card .money-input:focus-within,#saving .select-input:focus{border-color:#9e7500}
+    #protection{background:#C8A5FF}#protection .choice label{background:#eee0ff;border-color:#a77bd9;color:var(--deep)}#protection .choice input:checked+label{background:#6833c8;border-color:#6833c8;color:#fff}
+    #income,#tracker,#saving,#savings-card,#protection{margin-bottom:16px}#income h3 svg,#tracker h3 svg,#saving h3 svg,#savings-card h3 svg,#protection h3 svg{color:var(--deep)}
+    .field{margin-bottom:17px}.field:last-child{margin-bottom:0}
+    label,.field-label{display:block;font-weight:800;font-size:13px;margin-bottom:8px}
+    .money-input{display:flex;align-items:center;border:2px solid var(--line);border-radius:15px;background:#faf8ff;min-height:51px}.money-input:focus-within{border-color:var(--purple)}
+    .money-input span{padding-left:14px;font-size:13px;font-weight:900;color:var(--purple)}
+    .money-input input{border:0;background:transparent;width:100%;min-width:0;padding:12px;font-size:16px;font-weight:800;color:var(--ink);outline:0}.money-input input:focus-visible{outline:0}
+    .select-input{width:100%;border:2px solid var(--line);background:#faf8ff;color:var(--ink);border-radius:15px;padding:12px;font-size:14px;font-weight:800;min-height:51px}
+    .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice{position:relative}.choice input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.choice label{display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:14px;padding:12px 8px;margin:0;min-height:52px;cursor:pointer;text-align:center;font-size:13px}.choice input:checked+label{border-color:var(--purple);background:#eee7ff;color:var(--purple)}.choice input:focus-visible+label{outline:3px solid var(--orange);outline-offset:2px}
+    .inline-preview{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:15px;margin-top:17px;font-size:12px;font-weight:800;color:var(--muted)}.inline-preview strong{font:800 18px "Poppins",sans-serif;color:var(--purple);text-align:right;overflow-wrap:anywhere}
+    .inline-note{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+    .actions{display:flex;gap:10px;margin:18px 0 12px}.action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:17px;padding:13px 18px;font-size:14px;font-weight:900;text-decoration:none}.action svg{width:19px;height:19px}.action.primary{background:var(--lime);color:var(--deep);flex:1}.action.secondary{background:rgba(255,255,255,.17);color:white;border:1px solid rgba(255,255,255,.3)}.action:hover{filter:brightness(1.06)}
+    .form-error{font-size:12px;font-weight:800;color:#fff;background:#9c2463;border-radius:12px;padding:11px 13px;margin:0 0 12px}
+    .report-header{padding:10px 2px 15px}.report-header h1{font-size:clamp(30px,8vw,43px);letter-spacing:-.055em;line-height:1.1;margin:8px 0}.report-header p{font-size:13px;line-height:1.55;color:#eee5ff;margin:0}
+    .hero-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#d8fb62,#b9ed41);color:var(--deep);border-radius:29px;padding:22px 23px;box-shadow:0 12px 0 rgba(27,4,75,.18);margin-bottom:22px}.hero-card:after{content:"✳";position:absolute;right:15px;top:0;font-size:96px;color:rgba(77,136,0,.14)}
+    .card-kicker{position:relative;z-index:1;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.hero-amount{position:relative;z-index:1;font:900 clamp(37px,10vw,58px)/1.12 "Poppins",sans-serif;letter-spacing:-.07em;overflow-wrap:anywhere;margin:12px 0 7px}.hero-card p{position:relative;z-index:1;margin:0;font-size:12px;font-weight:700}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 2px 12px}.section-heading h2{font-size:21px;letter-spacing:-.045em;margin:0}.section-heading small{font-size:10px;font-weight:900;color:#e4d4ff}
+    .category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:119px;padding:17px;border-radius:23px;color:var(--deep);position:relative;overflow:hidden}.category-card:nth-child(1){background:var(--orange)}.category-card:nth-child(2){background:var(--yellow)}.category-card:nth-child(3){background:#fff}.category-card:nth-child(4){background:#c9a7ff}.category-card p{font-size:11px;font-weight:800;margin:0 0 10px}.category-card strong{display:block;font:800 clamp(18px,5vw,24px)/1.15 "Poppins",sans-serif;letter-spacing:-.055em;overflow-wrap:anywhere}.category-card:after{content:"✦";position:absolute;right:12px;top:6px;font-size:24px;opacity:.2}
+    .chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chart-panel{text-align:center;padding:17px 11px}.chart-panel h3{display:block;font-size:14px;margin:0 0 3px}.panel-sub{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.chart-panel .panel-sub{font-size:11px}.donut{width:min(100%,136px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:14px auto 10px;background:var(--lime)}.donut-hole{width:72%;height:72%;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}.donut-hole strong{font:900 22px/1.1 "Poppins",sans-serif;color:var(--deep)}.donut-hole small{font-size:10px;color:var(--muted);font-weight:800}
+    .legend-row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:11px 0;font-size:12px}.legend-row strong{text-align:right;overflow-wrap:anywhere}.legend-name{display:flex;gap:7px;align-items:center}.dot{width:9px;height:9px;border-radius:50%;flex:none}.allocation-percent{color:var(--purple);font-weight:900;white-space:nowrap}
+    .goal-card{background:var(--yellow);color:var(--deep);border-radius:27px;padding:20px;margin-top:10px}.goal-card.emergency{background:#fff}.goal-card h3{font-size:19px;margin:0 0 5px;letter-spacing:-.04em}.goal-card p{font-size:12px;line-height:1.5;margin:0}.goal-card .small-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:900;margin-bottom:8px}.goal-amount{font:900 clamp(23px,7vw,34px)/1.2 "Poppins",sans-serif;letter-spacing:-.055em;margin:12px 0;overflow-wrap:anywhere}.progress-track{height:12px;background:rgba(53,17,131,.16);border-radius:100px;overflow:hidden;margin:12px 0 7px}.progress-fill{height:100%;width:0;background:var(--purple);border-radius:100px;transition:width .25s}.emergency .progress-fill{background:var(--orange)}.progress-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:800}.tip{margin-top:12px;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,.5);font-size:12px;line-height:1.5}.emergency .tip{background:#fff2d7}
+    .health-panel{background:var(--deep);border:1px solid rgba(255,255,255,.22);color:white}.health-panel h3{margin-bottom:5px}.health-panel .panel-sub{color:#e4d8ff}.balance-number{font:900 clamp(27px,8vw,40px)/1.15 "Poppins",sans-serif;letter-spacing:-.06em;color:var(--lime);margin:14px 0 5px;overflow-wrap:anywhere}.insight{background:rgba(255,255,255,.12);border-radius:16px;padding:13px;margin-top:9px;font-size:12px;line-height:1.5}.insight strong{display:block;color:var(--lime);font-size:13px;margin-bottom:3px}
+    .protection-card{background:linear-gradient(125deg,#ff935d,#ffbd70);color:var(--deep);border-radius:27px;padding:20px;margin-top:10px}.protection-card h3{font-size:18px;margin:0 0 5px}.protection-card p{font-size:12px;line-height:1.5;margin:0}
+    .protection-visual{background:#fff8ef;border-radius:19px;padding:12px 14px 15px;margin:14px 0;overflow:hidden}.protection-visual svg{display:block;width:100%;height:auto;max-height:165px;margin:auto}.protection-visual h4{font:800 15px/1.3 "Poppins",sans-serif;margin:8px 0 5px}.protection-visual p{color:#51416b;font-size:12px;line-height:1.5}.protection-card strong{display:block;font-size:13px;margin-bottom:6px}
+    .report-actions{margin-top:23px}.footer{text-align:center;color:#e1d4fa;font-size:11px;line-height:1.5;padding:20px 8px}
+    .map-card{background:#f9f5ff;color:var(--deep);border-radius:27px;padding:21px 16px;margin:22px 0;overflow:hidden}.map-card h2{font-size:24px;line-height:1.16;margin:0 0 8px}.map-card>p{font-size:12px;line-height:1.5;color:#594976}.map-road{position:relative;isolation:isolate;padding:22px 0 24px;background:linear-gradient(160deg,#e9e0ff,#f7f4ff 38%,#eaf8d9 75%,#fff1dd);border-radius:21px;overflow:hidden}.map-scenery{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.map-stop{position:relative;width:84%;display:flex;align-items:center;gap:10px;margin:17px 0;padding:11px;border:2px solid #b9e976;background:#f3ffdc;border-radius:18px 23px 17px 24px;box-shadow:0 5px 0 rgba(50,16,120,.13);min-height:75px}.map-stop:nth-of-type(odd){margin-left:auto;border-radius:24px 16px 25px 17px}.map-stop:nth-of-type(3n){width:88%}.map-stop:nth-of-type(3n+1){width:81%}.map-stop:nth-of-type(1){background:#d3fa57}.map-stop:nth-of-type(2){background:#ffe4b5}.map-stop:nth-of-type(3){background:#e9dcff}.map-stop:nth-of-type(4){background:#ffd8c5}.map-stop:nth-of-type(5){background:#fff0a5}.map-stop:nth-of-type(6){background:#def5ea}.map-stop:nth-of-type(7){background:#e3dbff}.map-stop:nth-of-type(8){background:#ffcca9}.map-stop[data-state="review"]{border-color:#ff8957}.map-stop[data-state="missing"]{border-color:#b9a8d3}.map-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px 17px 11px 16px;background:var(--deep);color:var(--lime);transform:rotate(-5deg)}.map-stop:nth-of-type(even) .map-icon{border-radius:50% 12px 50% 12px;transform:rotate(5deg)}.map-icon svg{width:19px;height:19px}.map-copy{min-width:0;flex:1}.map-copy b{display:block;font:800 10px "Poppins",sans-serif;letter-spacing:.05em}.map-copy strong{display:block;font:800 13px "Poppins",sans-serif;overflow-wrap:anywhere}.map-copy small{display:block;font-size:10px;line-height:1.35;color:#594976}.map-state{align-self:flex-start;flex:none;font:900 12px "Poppins",sans-serif;color:#fff;background:#368359;width:21px;height:21px;border-radius:50%;display:grid;place-items:center}.map-stop[data-state="review"] .map-state{background:#c7552c}.map-stop[data-state="missing"] .map-state{background:#79668f}.map-finish{position:relative;width:max-content;max-width:90%;margin:10px auto 0;padding:7px 17px;background:var(--deep);color:var(--lime);border-radius:8px 16px 8px 16px;font:900 11px "Poppins",sans-serif;letter-spacing:.1em}.map-note{background:#eae0ff;border-radius:14px;padding:12px;font-size:12px;line-height:1.5;font-weight:700}
+    @media(max-width:370px){.top-pill{font-size:9px;padding:7px}.brand{font-size:20px}.app{padding-left:16px;padding-right:16px}.edit-card,.panel{padding:17px}.action{padding:12px}.chart-grid{grid-template-columns:1fr}}
+    .category-card,.chart-panel,.goal-card,.hero-card{min-width:0}.chart-panel strong,.legend-row strong{overflow-wrap:anywhere}.actions .action{min-width:0}
+    #family-responsibility .choice-grid,#protection .choice-grid{grid-template-columns:1fr}
+    #family-responsibility .choice label,#protection .choice label{justify-content:flex-start;text-align:left;padding:12px 14px}
+    #family-responsibility{background:#FFB58F}#family-responsibility .choice label{background:#eee0ff;border-color:#a77bd9;color:var(--deep)}#family-responsibility .choice input:checked+label{background:#6833c8;border-color:#6833c8;color:#fff}
+    #family-closing{background:#FFE16A;margin-bottom:16px}#family-closing p{line-height:1.6}
+  </style>
+ </head>
+ <body>
+  <div class="app">
+   <header class="topbar canva-header">
+    <div class="brand canva-text" aria-label="Money Map">
+     MONEY <span>MAP✦</span>
+    </div>
+    <div class="top-pill canva-tag">Your Money, Your Direction!</div>
+   </header>
+   <main>
+    <section id="welcome" class="welcome canva-section" aria-labelledby="welcome-title">
+     <span class="eyebrow canva-tag">✦ Peta finansialmu</span>
+     <h1 id="welcome-title">Seberapa Kuat Pondasi Keuanganmu?</h1>
+     <p class="welcome-subheadline">Dan ke mana uangmu selama ini berjalan?</p>
+     <p class="lead">Yuk, cek kondisi keuanganmu, kenali kebiasaan pengeluaran, dan cari tahu bagian mana yang perlu diperkuat untuk masa depan.</p>
+    </section>
+    <div id="onboarding-progress" aria-label="Progres pengisian">
+     <div class="step-top">
+      <span id="step-name">STEP 1 · Kalkulator keuangan</span><span id="step-count" class="step-count canva-tag">1/4</span>
+     </div>
+     <div class="step-track canva-progress" aria-hidden="true">
+      <span class="active"></span><span></span><span></span><span></span>
+     </div>
+    </div>
+    <section id="step-1" class="canva-section" aria-labelledby="step-1-title">
+     <h2 id="step-1-title" class="step-heading">Kenalan dengan uangmu 💸</h2>
+     <p class="step-description">Masukkan angka bulananmu. Perkiraan juga boleh, kok.</p>
+     <div id="income" class="edit-card canva-card">
+      <h3><i data-lucide="wallet"></i> Pemasukan</h3>
+      <div class="field">
+       <label for="income-input">Penghasilan bulanan</label>
+       <div class="money-input">
+        <span>Rp</span><input id="income-input" class="canva-input currency" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 8.000.000">
+       </div>
+      </div>
+     </div>
+     <div id="tracker" class="edit-card canva-card">
+      <h3><i data-lucide="shopping-bag"></i> Pengeluaran</h3>
+      <div class="field">
+       <label for="needs-input">Pengeluaran rutin</label>
+       <div class="money-input">
+        <span>Rp</span><input id="needs-input" class="canva-input currency" type="text" inputmode="numeric" placeholder="0">
+       </div>
+      </div>
+      <div class="field">
+       <label for="debt-input">Cicilan bulanan</label>
+       <div class="money-input">
+        <span>Rp</span><input id="debt-input" class="canva-input currency" type="text" inputmode="numeric" placeholder="0">
+       </div>
+      </div>
+      <div class="field">
+       <label for="personal-input">Pengeluaran pribadi</label>
+       <div class="money-input">
+        <span>Rp</span><input id="personal-input" class="canva-input currency" type="text" inputmode="numeric" placeholder="0">
+       </div>
+      </div>
+      <div class="inline-preview">
+       <span>Perkiraan sisa per bulan</span><strong id="tracker-preview">Rp0</strong>
+      </div>
+      <p id="tracker-note" class="inline-note">Isi angkamu untuk melihat sisa uang bulanan.</p>
+     </div>
+     <div id="savings-card" class="edit-card canva-card">
+      <h3><i data-lucide="landmark"></i> Tabungan</h3>
+      <div class="field">
+       <label for="savings-input">Total tabungan saat ini</label>
+       <div class="money-input">
+        <span>Rp</span><input id="savings-input" class="canva-input currency" type="text" inputmode="numeric" placeholder="0">
+       </div>
+      </div>
+      <div class="field">
+       <label for="emergency-input">Dana darurat saat ini</label>
+       <div class="money-input">
+        <span>Rp</span><input id="emergency-input" class="canva-input currency" type="text" inputmode="numeric" placeholder="0">
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="step-2" class="canva-section" aria-labelledby="step-2-title" hidden>
+     <h2 id="step-2-title" class="step-heading">Tentukan tujuan tabungan 🎯</h2>
+     <p class="step-description">Pilih satu tujuan utama yang mau kamu kejar dulu.</p>
+     <div id="saving" class="edit-card canva-card">
+      <h3><i data-lucide="target"></i> Misi tabunganmu</h3>
+      <div class="field">
+       <label for="goal-name">Tujuan tabungan utama</label><select id="goal-name" class="select-input canva-dropdown"><option value="" selected disabled>Pilih tujuanmu</option><option value="Dana darurat">Dana darurat</option><option value="Dana pendidikan">Dana pendidikan</option><option value="Dana pensiun">Dana pensiun</option><option value="Beli rumah">Beli rumah</option><option value="Dana ibadah (Haji/Umroh)">Dana ibadah (Haji/Umroh)</option><option value="Persiapan nikah">Persiapan nikah</option><option value="Investasi / pengembangan aset">Investasi / pengembangan aset</option><option value="Tujuan lainnya">Tujuan lainnya</option></select>
+      </div>
+      <div id="custom-goal-field" class="field" hidden>
+       <label for="custom-goal-input">Nama tujuan lainnya</label><input id="custom-goal-input" class="select-input canva-input" type="text" maxlength="80" placeholder="Tulis tujuanmu">
+      </div>
+      <div class="field">
+       <label for="goal-input">Target nominal</label>
+       <div class="money-input">
+        <span>Rp</span><input id="goal-input" class="canva-input currency" type="text" inputmode="numeric" placeholder="Contoh: 20.000.000">
+       </div>
+      </div>
+      <div class="field">
+       <label for="months-input">Target waktu dalam bulan</label><select id="months-input" class="select-input canva-dropdown"><option value="3">3 bulan</option><option value="6">6 bulan</option><option value="12" selected>12 bulan</option><option value="18">18 bulan</option><option value="24">24 bulan</option><option value="36">36 bulan</option><option value="60">60 bulan</option></select>
+      </div>
+      <div class="inline-preview">
+       <span>Perlu disisihkan tiap bulan</span><strong id="saving-preview">Rp0</strong>
+      </div>
+      <p id="saving-note" class="inline-note">Masukkan targetmu untuk melihat kebutuhan tabungan bulanan.</p>
+     </div>
+    </section>
+    <section id="step-3" class="canva-section" aria-labelledby="step-3-title" hidden>
+     <h2 id="step-3-title" class="step-heading">Family Protection Check</h2>
+     <p class="step-description">Uang yang kamu kumpulkan punya cerita di baliknya: kebutuhanmu, keluarga, dan rencana ke depan.</p>
+     <p class="step-description">Yuk, lihat siapa saja yang mengandalkanmu dan apa yang sudah kamu siapkan, pelan-pelan aja.</p>
+     <div id="family-responsibility" class="edit-card canva-card">
+      <h3><i data-lucide="users"></i> Yuk, Kenali Kondisi Keluargamu</h3>
+      <div id="family-questions"></div>
+     </div>
+     <div id="protection" class="edit-card canva-card">
+      <h3><i data-lucide="shield-check"></i> Sekarang, Cek Perlindunganmu</h3>
+      <div id="protection-questions"></div>
+     </div>
+     <div class="edit-card canva-card" id="family-closing">
+      <h3>Sedikit Lagi, Yuk Lihat Hasilnya!</h3>
+      <p>Yeay, selesai! 🎉</p>
+      <p>Sekarang kamu sudah punya gambaran tentang kondisi keuangan dan tanggung jawab finansialmu.</p>
+      <p>Tapi, mengatur uang aja belum cukup. Kita juga perlu memastikan pondasi keuangan tetap kuat kalau suatu saat ada hal tak terduga.</p>
+      <p>Yuk, lihat hasil MONEY MAP-mu dan cari tahu bagian mana yang masih perlu diperkuat.</p>
+     </div>
+    </section>
+    <p id="form-error" class="form-error" role="alert" hidden></p>
+    <div id="step-actions" class="actions">
+     <button id="back-button" class="action secondary canva-button" type="button" hidden><i data-lucide="arrow-left"></i> Kembali</button> <button id="next-button" class="action primary canva-button" type="button">CEK MONEY MAP-KU</button>
+    </div>
+    <section id="report" class="canva-section" aria-labelledby="report-title" hidden>
+     <div class="report-header">
+      <span class="eyebrow canva-tag">✦ Peta uangmu siap!</span>
+      <h1 id="report-title">Your Money Report ✨</h1>
+      <p>Ini gambaran uangmu dari semua jawaban terbaru. Yuk, lihat langkah berikutnya.</p>
+     </div>
+     <div class="hero-card canva-card">
+      <div class="card-kicker">💸 Penghasilan bulanan</div>
+      <div id="income-preview" class="hero-amount">Rp0</div>
+      <p>Titik awal perjalanan finansialmu.</p>
+     </div>
+     <section id="money-map" class="map-card canva-section" aria-labelledby="money-map-title">
+      <h2 id="money-map-title">INILAH MONEY MAP-MU!</h2>
+      <p>Lihat ke mana uangmu berjalan, apa yang sudah kamu siapkan, dan bagian mana yang masih perlu diperkuat.</p>
+      <div id="map-road" class="map-road" aria-live="polite"></div>
+      <div id="map-note" class="map-note"></div>
+     </section>
+     <div class="section-heading">
+      <h2>Arus uangmu 👀</h2>
+      <small>PER BULAN</small>
+     </div>
+     <div class="category-grid">
+      <div class="category-card canva-card">
+       <p>Pengeluaran rutin</p>
+       <strong id="category-needs">Rp0</strong>
+      </div>
+      <div class="category-card canva-card">
+       <p>Cicilan bulanan</p>
+       <strong id="category-debt">Rp0</strong>
+      </div>
+      <div class="category-card canva-card">
+       <p>Pengeluaran pribadi</p>
+       <strong id="category-personal">Rp0</strong>
+      </div>
+      <div class="category-card canva-card">
+       <p>Total tabungan saat ini</p>
+       <strong id="category-savings">Rp0</strong>
+      </div>
+     </div>
+     <div class="chart-grid" style="margin-top:12px">
+      <div class="panel chart-panel canva-card">
+       <h3>Pengeluaran</h3>
+       <p class="panel-sub">Dari penghasilan</p>
+       <div id="report-donut" class="donut canva-progress" role="img" aria-label="Diagram alokasi penghasilan">
+        <div class="donut-hole">
+         <strong id="spent-percent">0%</strong><small>terpakai</small>
+        </div>
+       </div>
+       <p class="panel-sub">Total <strong id="report-spending">Rp0</strong></p>
+      </div>
+      <div class="panel chart-panel canva-card">
+       <h3>Target tabungan</h3>
+       <p class="panel-sub">Sudah terkumpul</p>
+       <div id="savings-donut" class="donut canva-progress" role="img" aria-label="Progres target tabungan">
+        <div class="donut-hole">
+         <strong id="saved-percent">0%</strong><small>tercapai</small>
+        </div>
+       </div>
+       <p class="panel-sub">Per bulan <strong id="report-monthly-goal">Rp0</strong></p>
+      </div>
+     </div>
+     <div class="panel canva-card">
+      <h3>Persentase alokasi penghasilan</h3>
+      <div class="legend">
+       <div class="legend-row">
+        <span class="legend-name"><span class="dot" style="background:var(--purple)"></span>Kebutuhan &amp; cicilan</span><strong><span id="fixed-percent" class="allocation-percent">Belum tersedia</span> · <span id="legend-fixed">Rp0</span></strong>
+       </div>
+       <div class="legend-row">
+        <span class="legend-name">Pengeluaran rutin</span><strong id="needs-percent">Belum tersedia</strong>
+       </div>
+       <div class="legend-row">
+        <span class="legend-name">Cicilan · rasio cicilan</span><strong id="debt-percent">Belum tersedia</strong>
+       </div>
+       <p id="debt-advice" class="inline-note"></p>
+       <div class="legend-row">
+        <span class="legend-name"><span class="dot" style="background:var(--orange)"></span>Pengeluaran pribadi</span><strong><span id="personal-percent" class="allocation-percent">0%</span> · <span id="legend-personal">Rp0</span></strong>
+       </div>
+       <div class="legend-row">
+        <span class="legend-name"><span class="dot" style="background:var(--lime)"></span>Sisa uang bulanan</span><strong><span id="remaining-percent" class="allocation-percent">0%</span> · <span id="legend-remaining">Rp0</span></strong>
+       </div>
+      </div>
+     </div>
+     <div class="section-heading">
+      <h2>Target &amp; jaring pengaman 🚀</h2>
+     </div>
+     <div class="goal-card canva-card">
+      <p class="small-label">🎯 Tujuan tabungan utama</p>
+      <h3 id="report-goal-label">Untuk tujuanmu</h3>
+      <p id="goal-summary"></p>
+      <div id="goal-target-display" class="goal-amount">Rp0</div>
+      <div class="progress-track canva-progress">
+       <div id="goal-progress" class="progress-fill"></div>
+      </div>
+      <div class="progress-line">
+       <span id="goal-progress-text">0% dari target</span><span id="goal-months-display">12 bulan</span>
+      </div>
+      <div id="goal-advice" class="tip"></div>
+     </div>
+     <div class="goal-card emergency canva-card">
+      <p class="small-label">🛟 Dana darurat</p>
+      <h3>Target dana darurat</h3>
+      <p id="emergency-summary"></p>
+      <div id="emergency-target-display" class="goal-amount">Rp0</div>
+      <p>Sudah terkumpul: <strong id="emergency-amount-display">Rp0</strong></p>
+      <div class="progress-track canva-progress">
+       <div id="emergency-progress" class="progress-fill"></div>
+      </div>
+      <div class="progress-line">
+       <span id="emergency-progress-text">0% dari target</span><span id="emergency-benchmark">Patokan awal 3 bulan</span>
+      </div>
+      <div id="emergency-advice" class="tip"></div>
+     </div>
+     <div class="section-heading">
+      <h2>Proteksi &amp; langkah berikutnya 🛡️</h2>
+     </div>
+     <div class="protection-card canva-card">
+      <h3>Evaluasi kesiapan proteksi</h3>
+      <strong id="protection-status">Memeriksa jawabanmu...</strong>
+      <div id="protection-visual" class="protection-visual canva-panel" hidden>
+       <svg id="protection-illustration" class="canva-illustration" viewBox="0 0 320 165" role="img" aria-labelledby="visual-title" xmlns="http://www.w3.org/2000/svg"></svg>
+       <h4 id="visual-title"></h4>
+       <p id="visual-description"></p>
+      </div>
+      <p id="protection-detail"></p>
+     </div>
+     <div class="panel health-panel canva-card" style="margin-top:12px">
+      <h3>Sisa uang setiap bulan</h3>
+      <div id="report-balance" class="balance-number">Rp0</div>
+      <p id="report-balance-caption" class="panel-sub"></p>
+      <h3 style="margin:18px 0 7px">REKOMENDASI LANGKAH BERIKUTNYA</h3>
+      <div id="insights" aria-live="polite"></div>
+     </div>
+     <div class="actions report-actions">
+      <button id="report-back-button" class="action secondary canva-button" type="button"><i data-lucide="arrow-left"></i> Kembali</button><button id="edit-button" class="action primary canva-button" type="button"><i data-lucide="pencil"></i> Ubah angkaku</button>
+     </div>
+     <div class="actions report-actions" style="margin-top:10px">
+      <!-- GANTI NOMOR WHATSAPP DI BAWAH INI: format 62 + nomor tanpa 0 di depan, tanpa spasi/strip/plus. Contoh 0812-3456-7890 menjadi 6282210416390 -->
+      <a id="whatsapp-button" class="action primary canva-button" href="https://wa.me/6282210416390?text=Hai%20Lady%2C%20aku%20sudah%20mencoba%20MONEY%20MAP%20dan%20ingin%20konsultasi%20untuk%20mengevaluasi%20pondasi%20keuangan%20serta%20perlindungan%20keluargaku." target="_blank" rel="noopener noreferrer">KONSULTASI VIA WHATSAPP</a>
+     </div>
+    </section>
+   </main>
+   <footer class="footer canva-footer">
+    MONEY MAP ✦ Peta sederhana, keputusan tetap di tanganmu.
+   </footer>
+  </div>
+  <script>
+    const safe=n=>Number.isFinite(n)?Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Math.round(n))):0;
+    const rupiah=n=>'Rp'+safe(Math.abs(n)).toLocaleString('id-ID');
+    const signed=n=>(n<0?'-':'')+rupiah(n);
+    const number=id=>safe(Number((document.getElementById(id).value||'').replace(/\D/g,'')));
+    const radio=name=>document.querySelector('input[name="'+name+'"]:checked')?.value||'';
+    const text=(id,value)=>document.getElementById(id).textContent=value;
+    const clamp=n=>Math.max(0,Math.min(100,n));
+    let currentStep=1;
+    const familyQuestions=[
+      ['family','Bagaimana kondisi keluargamu saat ini?',['Single','Menikah, belum punya anak','Menikah, punya anak','Single parent']],
+      ['dependents','Apakah ada orang yang bergantung pada penghasilanmu?',['Tidak ada','Pasangan','Anak','Orang tua','Pasangan dan anak','Anak dan orang tua','Anggota keluarga lainnya']],
+      ['breadwinner','Apakah kamu merupakan pencari nafkah utama?',['Ya, satu-satunya pencari nafkah','Ya, pencari nafkah bersama pasangan','Bukan']],
+      ['parents','Apakah kamu ikut menanggung kebutuhan finansial orang tua atau keluarga lain?',['Ya','Tidak']],
+      ['health','Apakah kamu sudah memiliki perlindungan kesehatan?',['Sudah, dari kantor','Sudah, pribadi','Sudah, dari kantor dan pribadi','Belum']],
+      ['life','Apakah kamu sudah memiliki perlindungan jiwa?',['Sudah','Belum','Belum tahu atau belum memahami manfaatnya']],
+      ['backup','Jika pencari nafkah utama tidak bisa bekerja karena sakit atau meninggal dunia, apakah keluarga memiliki dana atau sumber penghasilan pengganti?',['Ya, sudah tersedia','Ada, tetapi belum cukup','Belum ada','Belum pernah menghitungnya']]
+    ];
+    familyQuestions.forEach(([name,question,options],index)=>{
+      const field=document.createElement('div');field.className='field';
+      const label=document.createElement('span');label.className='field-label';label.id=name+'-label';label.textContent=question;field.appendChild(label);
+      const grid=document.createElement('div');grid.className='choice-grid';grid.setAttribute('role','group');grid.setAttribute('aria-labelledby',label.id);
+      options.forEach((option,n)=>{const item=document.createElement('div');item.className='choice';const input=document.createElement('input');input.type='radio';input.name=name;input.id=name+'-'+n;input.value=option;const choiceLabel=document.createElement('label');choiceLabel.htmlFor=input.id;choiceLabel.textContent=option;item.append(input,choiceLabel);grid.appendChild(item)});
+      field.appendChild(grid);document.getElementById(index<4?'family-questions':'protection-questions').appendChild(field);
+    });
+    const fields=['income-input','needs-input','debt-input','personal-input','savings-input','emergency-input'];
+    function update(){
+      const income=number('income-input'),needs=number('needs-input'),debt=number('debt-input'),personal=number('personal-input'),savings=number('savings-input'),emergency=number('emergency-input'),goal=number('goal-input'),months=Number(document.getElementById('months-input').value),goalName=document.getElementById('goal-name').value;
+      const customGoal=document.getElementById('custom-goal-input').value.trim();
+      document.getElementById('custom-goal-field').hidden=goalName!=='Tujuan lainnya';
+      const goalLabel=goalName==='Tujuan lainnya'?(customGoal||'Tujuan lainnya'):(goalName||'Tujuanmu');
+      const isEmergencyGoal=goalName==='Dana darurat',goalSaved=isEmergencyGoal?emergency:savings;
+      const fixed=needs+debt,spending=fixed+personal,balance=income-spending,available=Math.max(0,balance),monthsValid=Number.isFinite(months)&&months>0,monthlyGoal=goal&&monthsValid?Math.ceil(Math.max(0,goal-goalSaved)/months):0,goalPercent=goal?clamp(goalSaved/goal*100):0;
+      const family=radio('family'),dependentAnswer=radio('dependents'),breadwinner=radio('breadwinner'),parents=radio('parents'),health=radio('health'),life=radio('life'),backup=radio('backup');
+      const dependents=dependentAnswer===''?'':dependentAnswer==='Tidak ada'?'no':'yes';
+      const multiplier=dependents==='yes'?6:3,emergencyTargetSource=isEmergencyGoal?'money-goal-input':'expense-benchmark',emergencyTarget=emergencyTargetSource==='money-goal-input'?goal:fixed*multiplier,shortfall=Math.max(0,emergencyTarget-emergency),emergencyPercent=emergencyTarget?clamp(emergency/emergencyTarget*100):0;
+      document.querySelector('.goal-card.emergency').hidden=isEmergencyGoal;
+      const ratio=income?debt/income*100:null,percentage=n=>income?Math.round(n/income*100)+'%':'Belum tersedia';
+      const estimate=shortfall&&available>0?Math.ceil(shortfall/available):null;
+      text('income-preview',rupiah(income));
+      text('category-needs',rupiah(needs));text('category-debt',rupiah(debt));text('category-personal',rupiah(personal));text('category-savings',rupiah(savings));
+      text('tracker-preview',signed(balance));text('tracker-note',income?(balance<0?'Pengeluaranmu lebih besar dari pemasukan. Coba cek pos yang bisa dikurangi.':'Ini ruang yang bisa kamu arahkan untuk tabungan dan kebutuhan lain.'):'Isi angkamu untuk melihat sisa uang bulanan.');
+      text('saving-preview',monthsValid?rupiah(monthlyGoal):'Belum tersedia');text('saving-note',!goal?'Masukkan targetmu untuk melihat kebutuhan tabungan bulanan.':!monthsValid?'Pilih waktu lebih dari 0 bulan dulu, ya.':monthlyGoal<=balance?'Target realistis sesuai sisa bulananmu.':'Kebutuhan tabungan melebihi sisamu. Sesuaikan nominal target atau perpanjang waktu.');
+      text('report-balance',signed(balance));text('report-balance-caption',balance<0?'Pengeluaran melebihi penghasilan. Yuk, rapikan alokasinya.':'Uang yang tersisa setelah pengeluaran bulanan.');
+      text('report-spending',rupiah(spending));text('report-monthly-goal',rupiah(monthlyGoal));text('report-goal-label',goalLabel);
+      text('spent-percent',percentage(spending));text('saved-percent',goal?Math.round(goalPercent)+'%':'Belum tersedia');
+      text('legend-fixed',rupiah(fixed));text('legend-personal',rupiah(personal));text('legend-remaining',signed(balance));
+      const fixedPct=income?fixed/income*100:0,personalPct=income?personal/income*100:0;
+      text('fixed-percent',percentage(fixed));text('needs-percent',percentage(needs));text('debt-percent',percentage(debt));text('debt-advice',ratio===null?'Rasio cicilan belum tersedia sampai penghasilan diisi.':ratio<=30?'Rasio cicilan masih dalam batas acuan edukasi 30%.':'Rasio cicilan melewati acuan 30%. Yuk, evaluasi beban cicilan.');text('personal-percent',percentage(personal));text('remaining-percent',income?Math.round(balance/income*100)+'%':'Belum tersedia');
+      const first=clamp(fixedPct),second=clamp(fixedPct+personalPct);
+      document.getElementById('report-donut').style.background=`conic-gradient(var(--purple) 0 ${first}%, var(--orange) ${first}% ${second}%, var(--lime) ${second}% 100%)`;
+      document.getElementById('report-donut').setAttribute('aria-label',`Pengeluaran ${income?Math.round(spending/income*100):0} persen dari penghasilan`);
+      document.getElementById('savings-donut').style.background=`conic-gradient(var(--purple) 0 ${goalPercent}%, #eee8f8 ${goalPercent}% 100%)`;
+      document.getElementById('savings-donut').setAttribute('aria-label',`${Math.round(goalPercent)} persen dari target tabungan tercapai`);
+      text('goal-summary',`${goalLabel}: ${rupiah(goalSaved)} terkumpul dari target ${rupiah(goal)}.${isEmergencyGoal?' Target ini bersumber dari tujuan utama dan ditampilkan sekali saja.':''}`);
+      text('goal-target-display',rupiah(goal));text('goal-months-display',monthsValid?months+' bulan':'Belum tersedia');
+      document.getElementById('goal-progress').style.width=goalPercent+'%';text('goal-progress-text',Math.round(goalPercent)+'% dari target');
+      let goalAdvice='Masukkan target untuk melihat kebutuhan tabungan bulanan.';
+      if(goal){goalAdvice=!monthsValid?'Pilih target waktu lebih dari 0 bulan dulu, ya.':balance<0?'💡 Sisa uangmu negatif. Evaluasi pengeluaran dulu sebelum menyisihkan tabungan.':monthlyGoal<=balance?`✨ Target realistis: perlu ${rupiah(monthlyGoal)} per bulan selama ${months} bulan dari sisa ${rupiah(balance)}.`:`💡 Perlu ${rupiah(monthlyGoal)} per bulan, melebihi sisa ${rupiah(balance)}. Coba kecilkan target nominal atau perpanjang waktu.`}
+      text('goal-advice',goalAdvice);
+      text('emergency-summary',`Dasar pengeluaran wajib ${rupiah(fixed)} per bulan × ${multiplier} bulan ${dependents===''?'(sementara; jawab tanggungan untuk patokan tepat)':''}.`);
+      text('emergency-target-display',rupiah(emergencyTarget));text('emergency-amount-display',rupiah(emergency));text('emergency-benchmark',`Patokan ${multiplier} bulan`);
+      document.getElementById('emergency-progress').style.width=emergencyPercent+'%';text('emergency-progress-text',emergencyTarget?Math.round(emergencyPercent)+'% dari target':'Belum ada pengeluaran wajib');
+      text('emergency-advice',`Kekurangan: ${rupiah(shortfall)}. ${shortfall===0?'🙌 Target dana darurat sudah tercapai.':available>0?`Jika menyisihkan seluruh sisa ${rupiah(available)} per bulan, estimasi ${estimate.toLocaleString('id-ID')} bulan (belum termasuk tujuan lain).`:'Estimasi waktu belum dapat dihitung karena belum ada sisa uang untuk disisihkan.'}`);
+      const hasChild=family==='Menikah, punya anak'||family==='Single parent'||dependentAnswer.includes('Anak');
+      const supportsOthers=parents==='Ya'||dependentAnswer.includes('Orang tua')||dependentAnswer==='Anggota keluarga lainnya';
+      const hasDependents=dependents==='yes'||supportsOthers||hasChild;
+      const mainEarner=breadwinner==='Ya, satu-satunya pencari nafkah'||breadwinner==='Ya, pencari nafkah bersama pasangan';
+      const sandwich=supportsOthers&&(hasChild||family.startsWith('Menikah')||family==='Single parent');
+      const complete=!!(family&&dependentAnswer&&breadwinner&&parents&&health&&life&&backup);
+      text('protection-status',complete?'Cerita perlindunganmu':'Isi jawabanmu untuk melihat gambaran yang sesuai');
+      const candidates=[];
+      const add=(score,title,description)=>candidates.push({score,title,description});
+      if(complete){
+        if(family==='Single parent')add(100,'Menjaga ritme keluarga kecilmu','Sebagai orang tua tunggal, kebutuhan anak dan penghasilanmu berjalan beriringan. Dana darurat memberi ruang saat rencana perlu berubah.');
+        else if(family==='Menikah, punya anak')add(95,'Menyusun langkah bersama keluarga','Kebutuhan rumah tangga dan anak, termasuk pendidikan, bisa dipetakan bersama agar rencana jangka panjang tetap punya tempat.');
+        else if(family==='Menikah, belum punya anak')add(94,'Membangun pondasi bersama','Ini waktu yang baik untuk menyelaraskan keuangan rumah tangga, dana darurat, dan tujuan masa depan bersama.');
+        else if(family==='Single'&&!hasDependents)add(90,'Ruang untuk dirimu sendiri','Saat belum ada tanggungan, jaga kemampuan menghasilkan uang sambil membangun dana darurat dan tujuan yang berarti bagimu.');
+        else if(family==='Single')add(90,'Mandiri sambil berbagi','Kebutuhanmu sendiri tetap penting saat kamu membantu orang lain. Petakan porsi bantuan dan tujuan pribadimu dengan nyaman.');
+        if(sandwich)add(87,'Membagi ruang untuk beberapa generasi','Ada kebutuhan dirimu, keluarga inti, dan orang tua atau kerabat. Menyusun prioritas tiap pos membuat bantuan lebih berkelanjutan.');
+        else if(supportsOthers)add(82,'Merawat diri sambil membantu keluarga','Bantuan untuk orang tua atau kerabat bisa direncanakan bersama kebutuhan dan tabunganmu sendiri.');
+        if(breadwinner==='Ya, satu-satunya pencari nafkah')add(85,'Menjaga kesinambungan penghasilan','Saat penghasilanmu menjadi tumpuan utama, cek apakah kebutuhan yang bergantung padamu tetap punya ruang jika pemasukan berubah.');
+        else if(breadwinner==='Ya, pencari nafkah bersama pasangan')add(81,'Berbagi peran penghasilan','Penghasilan bersama memberi dua penopang. Bicarakan pembagian kebutuhan dan cadangan bila salah satu pemasukan berubah.');
+        else if(breadwinner==='Bukan')add(83,'Kontribusimu tetap berarti','Meski bukan pencari nafkah utama, memahami arus uang rumah tangga dan bagian yang kamu bantu membuat rencana lebih jelas.');
+        if(health==='Belum')add(88,'Siapkan ruang untuk biaya kesehatan','Periksa sumber dana perawatan yang tersedia agar biaya kesehatan tidak langsung menggeser kebutuhan penting.');
+        else add(55,'Cek kembali perlindungan kesehatan','Perlindungan kesehatan sudah ada. Sesekali tinjau apakah cakupannya masih sesuai dengan kebutuhanmu.');
+        if(life==='Belum'&&hasDependents)add(86,'Pikirkan kebutuhan tanggungan','Belum ada perlindungan jiwa. Petakan kebutuhan orang yang mengandalkanmu dan sumber dana yang sudah tersedia.');
+        else if(life==='Belum')add(56,'Kenali pilihan penjagaan masa depan','Belum punya perlindungan jiwa; pertimbangkan kebutuhanmu berdasarkan kondisi dan tujuan yang benar-benar ada.');
+        else if(life==='Belum tahu atau belum memahami manfaatnya')add(78,'Kenali yang sudah dimiliki','Luangkan waktu memahami manfaat perlindungan jiwa sebelum memutuskan apa yang perlu disiapkan.');
+        if(backup==='Belum ada'&&hasDependents)add(89,'Mulai cadangan penghasilan','Belum ada sumber pengganti penghasilan. Coba hitung kebutuhan pokok tanggungan untuk menentukan langkah kecil pertama.');
+        else if(backup==='Ada, tetapi belum cukup'&&hasDependents)add(84,'Perkuat cadangan yang ada','Sumber pengganti sudah ada, tetapi menurutmu belum cukup. Bandingkan dengan kebutuhan bulanan yang perlu dijaga.');
+        else if(backup==='Belum pernah menghitungnya'&&hasDependents)add(79,'Hitung kebutuhan penyangga','Mulai dari kebutuhan rutin tanggungan untuk melihat seberapa jauh cadangan penghasilan dapat membantu.');
+        else if(backup==='Ya, sudah tersedia'&&hasDependents)add(54,'Rawat cadangan yang tersedia','Sumber pengganti sudah ada; cek lagi kesesuaiannya saat kebutuhan keluarga berubah.');
+        if(balance<0)add(98,'Rapikan arus uang lebih dulu','Pengeluaran bulanan melampaui penghasilan. Lihat pos yang bisa disesuaikan sebelum menambah alokasi tujuan.');
+        else if(ratio!==null&&ratio>30)add(91,'Tinjau beban cicilan','Rasio cicilan melewati acuan 30%. Cek ruang bulanan agar kewajiban dan tujuan tetap seimbang.');
+      }
+      candidates.sort((a,b)=>b.score-a.score);
+      const picked=complete?candidates.slice(0,3):[];
+      text('protection-detail',complete?picked.map(item=>item.description).join(' '):'Setelah semua jawaban terisi, kita lihat hal yang paling dekat dengan keadaanmu.');
+      document.getElementById('insights').replaceChildren(...picked.map(item=>{const box=document.createElement('div');box.className='insight canva-panel';const heading=document.createElement('strong');heading.textContent=item.title;box.append(heading,document.createTextNode(item.description));return box}));
+      const visual=document.getElementById('protection-visual');
+      visual.hidden=!complete;
+      if(complete){
+        const scene=breadwinner==='Bukan'?'planner':supportsOthers&&hasChild?'sandwich':family==='Menikah, belum punya anak'?'couple':hasChild&&family==='Menikah, punya anak'?'family':hasChild?'parent':mainEarner||hasDependents?'earner':'individual';
+        const focus=health==='Belum'?'health':hasDependents&&life==='Belum'?'life':'steady';
+        const visualCopy={
+          sandwich:['Menjaga beberapa generasi','Kebutuhan anak dan orang tua ikut masuk dalam peta tanggung jawabmu.'],
+          family:['Pondasi keluarga kecilmu','Kebutuhan anak dan keluarga menjadi bagian penting dari rencanamu.'],
+          earner:['Penghasilanmu jadi penopang','Ada kebutuhan orang lain yang ikut mengandalkan penghasilanmu.'],
+          parent:['Menjaga kebutuhan anak','Kebutuhan anak menjadi bagian penting dari rencana finansialmu.'],
+          individual:['Ruang untuk masa depanmu','Saat ini kamu bisa fokus menjaga kesehatan dan kemampuan menghasilkan uang.'],
+          couple:['Menyusun rencana bersama','Petakan kebutuhan rumah tangga, dana darurat, dan tujuan yang ingin dicapai bersama.'],
+          planner:['Mengatur arah keuangan','Meski bukan pencari nafkah utama, kamu bisa ikut merencanakan kebutuhan dan tujuan yang sesuai dengan peranmu.']
+        };
+        const [title,description]=visualCopy[scene];
+        const focusCopy=focus==='health'?' Cek kesiapan biaya kesehatanmu.':focus==='life'?' Pikirkan keberlanjutan kebutuhan tanggunganmu.':' Tinjau kembali kesiapan perlindunganmu sesuai kebutuhan.';
+        text('visual-title',title);text('visual-description',description+focusCopy);
+        const person=(x,y,scale,color)=>`<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cx="0" cy="51" rx="24" ry="5" fill="#d8c9ed"/><path d="M-18 48 Q-18 17 -10 17 L10 17 Q18 17 18 48Z" fill="${color}"/><path d="M-8 45 L-8 54 M8 45 L8 54" stroke="#321078" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="5" r="14" fill="#f6b99e"/><path d="M-14 4 Q-15 -14 0 -14 Q16 -14 14 4 Q7 -5 0 -4 Q-8 -5 -14 4" fill="#321078"/><path d="M-4 9 Q0 12 4 9" fill="none" stroke="#8e4e52" stroke-width="1.5" stroke-linecap="round"/></g>`;
+        const planner=`<g transform="translate(68 54)"><path d="M-24 76 Q-26 25 -10 20 L17 20 Q34 40 28 76Z" fill="#5830D8"/><path d="M-11 65 L49 51" stroke="#f6b99e" stroke-width="9" stroke-linecap="round"/><circle cy="7" r="16" fill="#f6b99e"/><path d="M-17 7 Q-22 -21 2 -19 Q24 -18 17 13 L12 1 Q-2 -10 -17 7Z" fill="#321078"/><path d="M-5 12 Q1 17 7 11" fill="none" stroke="#8e4e52" stroke-width="2"/></g><g transform="translate(147 55) rotate(-6)"><rect width="67" height="72" rx="7" fill="#fff" stroke="#5830D8" stroke-width="3"/><path d="M12 17h37M12 30h24M12 51l12-9 12 5 18-17" fill="none" stroke="#9bc632" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+        const people=scene==='planner'?planner:scene==='sandwich'?person(78,62,1.15,'#5830D8')+person(27,83,.72,'#ffdb58')+person(141,73,.9,'#c8a5ff'):scene==='family'?person(45,68,1,'#5830D8')+person(103,68,1,'#ff8957')+person(75,93,.63,'#ffdb58'):scene==='couple'?person(49,65,1.06,'#5830D8')+person(113,72,.96,'#ff8957')+`<path d="M65 105 Q82 92 95 105" stroke="#ffdb58" stroke-width="5" fill="none"/>`:scene==='parent'?person(60,67,1.1,'#5830D8')+person(112,90,.7,'#ffdb58'):scene==='earner'?person(77,59,1.25,'#5830D8')+`<path d="M110 118 Q135 104 151 119" fill="none" stroke="#ff8957" stroke-width="8" stroke-linecap="round"/>`:person(76,59,1.25,'#5830D8');
+        const symbol=focus==='health'?'<path d="M235 74h30m-15-15v30" stroke="#5830D8" stroke-width="9" stroke-linecap="round"/>':focus==='life'?'<path d="M235 74l11 11 19-22" fill="none" stroke="#5830D8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M235 75l11 11 20-23" fill="none" stroke="#5830D8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+        document.getElementById('protection-illustration').innerHTML=`<rect width="320" height="165" rx="18" fill="#eee4ff"/><circle cx="48" cy="37" r="21" fill="#ffdb58" opacity=".7"/><circle cx="280" cy="130" r="33" fill="#ffd4b8"/><path d="M10 138 Q80 119 165 137 Q239 151 310 132" fill="none" stroke="#d1b9f5" stroke-width="13" stroke-linecap="round"/>${people}<path d="M250 28 Q269 41 284 42 V72 Q284 101 250 120 Q216 101 216 72 V42 Q235 39 250 28Z" fill="#fff" stroke="#5830D8" stroke-width="4"/>${symbol}`;
+      }
+      const stops=[
+        ['START','wallet',rupiah(income),'Penghasilan bulanan',income?'ready':'missing'],
+        ['KEBUTUHAN','house',rupiah(needs),'Pengeluaran rutin rumah tangga · kewajiban',income?'ready':'missing'],
+        ['CICILAN','receipt',rupiah(debt),'Kewajiban pembayaran'+(ratio!==null?' · rasio '+percentage(debt):''),ratio!==null&&ratio>30?'review':income?'ready':'missing'],
+        ['PERSONAL','user',rupiah(personal),'Pengeluaran pribadi',income?'ready':'missing'],
+        ['TABUNGAN','piggy-bank',rupiah(savings),'Total tabungan yang sudah disisihkan'+(goal&&monthlyGoal>available?' · target bulanan perlu penyesuaian':''),goal&&monthlyGoal>available?'review':savings?'ready':'missing'],
+        ['DANA DARURAT','life-buoy',emergencyTarget?Math.round(emergencyPercent)+'% · '+rupiah(emergency):rupiah(emergency),'Target '+rupiah(emergencyTarget)+' · kurang '+rupiah(shortfall),!emergencyTarget?'missing':shortfall?'review':'ready'],
+        ['GOAL','target',goal?Math.round(goalPercent)+'% · '+rupiah(goalSaved):'Belum tersedia',goal?goalLabel+' · target '+rupiah(goal)+' · perlu '+rupiah(Math.max(0,goal-goalSaved)):'Pilih tujuan utama',!goal?'missing':monthlyGoal>available||goalPercent<100?'review':'ready'],
+        ['PROTEKSI','shield-check',complete?(health==='Belum'||life!=='Sudah'?'Perlu ditinjau':'Sudah dievaluasi'):'Belum dievaluasi',complete?'Kesehatan: '+(health==='Belum'?'belum tersedia':'sudah ada')+' · Jiwa: '+(life==='Sudah'?'sudah ada':life==='Belum'?'belum tersedia':'belum dipahami'):'Lengkapi Family Protection Check',!complete?'missing':health==='Belum'||life!=='Sudah'?'review':'ready']
+      ];
+      const road=document.getElementById('map-road');
+      const scenery=document.createElementNS('http://www.w3.org/2000/svg','svg');scenery.setAttribute('class','map-scenery canva-illustration');scenery.setAttribute('viewBox','0 0 320 900');scenery.setAttribute('preserveAspectRatio','none');scenery.setAttribute('aria-hidden','true');
+      scenery.innerHTML=`<path d="M155 -20 C310 70 10 145 160 235 S310 350 154 455 S15 570 162 680 S310 795 155 920" fill="none" stroke="#b19dce" stroke-width="31" stroke-linecap="round"/><path d="M155 -20 C310 70 10 145 160 235 S310 350 154 455 S15 570 162 680 S310 795 155 920" fill="none" stroke="#fff8ec" stroke-width="23" stroke-linecap="round"/><path d="M155 -20 C310 70 10 145 160 235 S310 350 154 455 S15 570 162 680 S310 795 155 920" fill="none" stroke="#d9c9b7" stroke-width="2" stroke-dasharray="7 11"/><path d="M0 210 Q48 162 94 207 T190 207 T320 194 V225 H0Z M0 545 Q55 494 110 545 T230 532 T320 545 V564 H0Z M0 807 Q55 755 110 805 T230 788 T320 800 V820 H0Z" fill="#b5e69b" opacity=".65"/><path d="M5 354 Q40 340 75 352 M235 354 Q275 340 315 352" stroke="#64b8d3" stroke-width="17" fill="none" opacity=".6"/><path d="M106 339 Q160 319 214 339 M106 348 Q160 328 214 348" stroke="#a4623e" stroke-width="6" fill="none"/><g fill="#61a56a"><path d="M25 122l13-30 13 30Z M31 105l7-25 7 25Z M268 187l14-36 14 36Z M275 168l7-29 7 29Z M21 625l14-36 14 36Z M271 696l14-36 14 36Z M33 859l12-32 12 32Z"/></g><g fill="#7650a8"><rect x="35" y="122" width="5" height="13"/><rect x="280" y="187" width="5" height="13"/><rect x="33" y="625" width="5" height="13"/><rect x="283" y="696" width="5" height="13"/></g><path d="M244 75l24-20 25 20v28h-49Z M18 428l23-19 23 19v27H18Z M256 579l23-19 23 19v27h-46Z" fill="#ffb38d" stroke="#5830D8" stroke-width="3"/><path d="M240 77l28-24 29 24 M15 429l26-23 26 23 M253 580l26-23 26 23" fill="none" stroke="#5830D8" stroke-width="5" stroke-linejoin="round"/><path d="M86 749q28-24 56 0q30-27 60 0" fill="none" stroke="#73b56b" stroke-width="8"/><circle cx="46" cy="60" r="13" fill="#ffdb58"/><circle cx="291" cy="476" r="10" fill="#ffdb58"/>`;
+      const stopElements=stops.map(([name,icon,value,description,state])=>{const stop=document.createElement('div');stop.className='map-stop canva-card';stop.dataset.state=state;const badge=document.createElement('span');badge.className='map-icon';badge.innerHTML=`<i data-lucide="${icon}"></i>`;const copy=document.createElement('span');copy.className='map-copy';const label=document.createElement('b');label.textContent=name;const amount=document.createElement('strong');amount.textContent=value;const detail=document.createElement('small');detail.textContent=description;copy.append(label,amount,detail);const marker=document.createElement('span');marker.className='map-state';marker.textContent=state==='ready'?'✓':'!';marker.setAttribute('aria-label',state==='ready'?'Siap':'Perlu diperhatikan');stop.append(badge,copy,marker);return stop});
+      const finish=document.createElement('div');finish.className='map-finish canva-tag';finish.textContent='✦ FINISH';road.replaceChildren(scenery,...stopElements,finish);
+      text('map-note',!income?'Isi penghasilan untuk membaca arus uangmu.':balance<0?'Cash flow perlu perhatian: pengeluaran melampaui penghasilan sebesar '+rupiah(-balance)+'.':available>0?'Ada ruang '+rupiah(available)+' per bulan untuk memperkuat tujuan; ini belum otomatis menjadi tabungan.':'Belum ada sisa bulanan untuk dialokasikan ke tujuan.');
+      if(!document.getElementById('report').hidden)lucide.createIcons();
+    }
+    if('scrollRestoration' in history)history.scrollRestoration='manual';
+    let scrollResetToken=0;
+    function resetPageScroll(){
+      const active=document.getElementById(currentStep===4?'report':'step-'+currentStep);
+      const containers=new Set([document.documentElement,document.scrollingElement,document.body,document.querySelector('.app'),document.querySelector('main'),active]);
+      for(let el=active;el;el=el.parentElement)containers.add(el);
+      containers.forEach(el=>{
+        if(!el)return;
+        const behavior=el.style.scrollBehavior;
+        el.style.scrollBehavior='auto';
+        el.scrollTop=0;
+        el.scrollLeft=0;
+        el.style.scrollBehavior=behavior;
+      });
+      window.scrollTo({top:0,left:0,behavior:'instant'});
+    }
+    function scheduleScrollReset(){
+      const token=++scrollResetToken;
+      resetPageScroll();
+      requestAnimationFrame(()=>{
+        if(token!==scrollResetToken)return;
+        resetPageScroll();
+        requestAnimationFrame(()=>{if(token===scrollResetToken)resetPageScroll()});
+      });
+    }
+    window.addEventListener('pageshow',()=>scheduleScrollReset());
+    function showStep(step){
+      currentStep=step;
+      for(let i=1;i<=3;i++)document.getElementById('step-'+i).hidden=step!==i;
+      document.getElementById('report').hidden=step!==4;
+      document.getElementById('welcome').hidden=step===4;
+      document.getElementById('step-actions').hidden=step===4;
+      document.getElementById('form-error').hidden=true;
+      text('step-count',step+'/4');
+      text('step-name',['','STEP 1 · Kalkulator keuangan','STEP 2 · Kalkulator keuangan','STEP 3 · Family Protection Check','STEP 4 · Your Money Report'][step]);
+      document.querySelectorAll('.step-track span').forEach((bar,index)=>bar.classList.toggle('active',index<step));
+      if(step<=3){
+        document.getElementById('back-button').hidden=step===1;
+        document.getElementById('next-button').innerHTML=step===3?'LIHAT MONEY REPORT SAYA':step===1?'CEK MONEY MAP-KU':'Lanjut <i data-lucide="arrow-right"></i>';
+        lucide.createIcons();
+      }
+      update();
+      scheduleScrollReset();
+    }
+    function error(message){text('form-error',message);document.getElementById('form-error').hidden=false}
+    function advance(){
+      if(currentStep===1){
+        const missing=fields.filter(id=>id!=='income-input').find(id=>document.getElementById(id).value.trim()==='');
+        if(missing){error('Isi semua angka dulu, ya. Kalau tidak ada, tulis 0.');document.getElementById(missing).focus();return}
+      }
+      if(currentStep===2){
+        if(!document.getElementById('goal-name').value){error('Pilih satu tujuan tabungan utama dulu, ya.');document.getElementById('goal-name').focus();return}
+        if(document.getElementById('goal-name').value==='Tujuan lainnya'&&!document.getElementById('custom-goal-input').value.trim()){error('Tulis nama tujuanmu dulu, ya.');document.getElementById('custom-goal-input').focus();return}
+        if(number('goal-input')===0){error('Masukkan target nominal lebih dari Rp0, ya.');document.getElementById('goal-input').focus();return}
+      }
+      if(currentStep===3){const missing=familyQuestions.find(([name])=>!radio(name));if(missing){error('Yuk, jawab semua pertanyaan dulu sebelum melihat laporanmu.');document.querySelector(`input[name="${missing[0]}"]`)?.focus();return}}
+      showStep(Math.min(4,currentStep+1));
+    }
+    document.querySelectorAll('.currency').forEach(input=>input.addEventListener('input',()=>{const digits=input.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');input.value=digits?safe(Number(digits)).toLocaleString('id-ID'):'';document.getElementById('form-error').hidden=true;update()}));
+    document.querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>{document.getElementById('form-error').hidden=true;update()}));
+    document.getElementById('custom-goal-input').addEventListener('input',()=>{document.getElementById('form-error').hidden=true;update()});
+    document.querySelectorAll('input[type="radio"]').forEach(el=>el.addEventListener('change',()=>{document.getElementById('form-error').hidden=true;update()}));
+    document.getElementById('next-button').addEventListener('click',advance);
+    document.getElementById('back-button').addEventListener('click',()=>showStep(currentStep-1));
+    document.getElementById('edit-button').addEventListener('click',()=>showStep(1));
+    document.getElementById('report-back-button').addEventListener('click',()=>showStep(3));
+    lucide.createIcons();
+    update();
+    scheduleScrollReset();
+  </script>
+ </body>
+</html>
